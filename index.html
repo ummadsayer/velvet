@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <script>
-  // Your Firebase Configuration
   const FIREBASE_CONFIG = {
     apiKey: "AIzaSyCn1FQYuPg4nQ8XDJQ9-u7BH5Ko-vnreao",
     authDomain: "velvet-chat-5640e.firebaseapp.com",
@@ -25,23 +24,21 @@
   :root {
     --bg:#0a0d10; --surface:#111418; --surface2:#181c22; --border:#1f2530; --border2:#2a3140;
     --gold:#c9a84c; --gold2:#e8c76d; --gold-dim:rgba(201,168,76,.12); --gold-glow:rgba(201,168,76,.25);
-    --text:#e8e4db; --text2:#8a8f9a; --text3:#555d6b; --danger:#c0392b; --success:#27ae60; --online:#2ecc71;
+    --text:#e8e4db; --text2:#8a8f9a; --text3:#555d6b; --danger:#c0392b;
     --bubble-me:linear-gradient(135deg,#c9a84c,#e8c76d); --bubble-them:#1a1f2a;
     --shadow:0 8px 40px rgba(0,0,0,.6);
     --font-display:'Cormorant Garamond',Georgia,serif; --font-ui:'DM Sans',system-ui,sans-serif;
     --transition:.25s cubic-bezier(.4,0,.2,1);
   }
   html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--font-ui);}
-  ::-webkit-scrollbar{width:4px} ::-webkit-scrollbar-track{background:transparent} ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+  ::-webkit-scrollbar{width:4px} ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
   .hidden{display:none!important}
 
-  /* LOADER */
   #app-loader{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;gap:20px;transition:opacity .5s}
   #app-loader .logo{font-family:var(--font-display);font-size:3rem;color:var(--gold);letter-spacing:.12em}
   #app-loader .spinner{width:32px;height:32px;border:2px solid var(--border2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  /* AUTH */
   #auth-screen{height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse 70% 60% at 50% 30%,rgba(201,168,76,.07),transparent);position:relative;overflow:hidden}
   .auth-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:48px 44px;width:min(440px,95vw);position:relative;z-index:1;box-shadow:var(--shadow)}
   .auth-logo{font-family:var(--font-display);font-size:2.4rem;color:var(--gold);letter-spacing:.12em;text-align:center;margin-bottom:6px}
@@ -52,52 +49,46 @@
   .field{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
   .field label{font-size:.78rem;font-weight:500;color:var(--text2);text-transform:uppercase}
   .field input{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--text);outline:none;transition:var(--transition)}
-  .field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim)}
-  .btn{width:100%;padding:13px;border:none;border-radius:10px;cursor:pointer;font-weight:600;transition:var(--transition)}
+  .field input:focus{border-color:var(--gold)}
+  .btn{width:100%;padding:13px;border:none;border-radius:10px;cursor:pointer;font-weight:600;transition:var(--transition);font-family:inherit}
   .btn-primary{background:linear-gradient(135deg,#c9a84c,#e8c76d);color:#0a0d10}
-  .btn-primary:disabled{opacity:.5;cursor:not-allowed}
-  .auth-error{background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.3);border-radius:8px;padding:10px;color:#e07070;font-size:.85rem;margin-bottom:16px}
 
-  /* PENDING */
   #pending-screen{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
   .pending-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:50px;max-width:400px}
-  .pending-icon{font-size:3rem;margin-bottom:20px}
 
-  /* CHAT */
   #chat-screen{height:100vh;display:flex;flex-direction:column}
-  .topnav{display:flex;align-items:center;padding:0 20px;height:60px;background:var(--surface);border-bottom:1px solid var(--border);gap:16px}
+  .topnav{display:flex;align-items:center;padding:0 20px;height:60px;background:var(--surface);border-bottom:1px solid var(--border);gap:16px;flex-shrink:0}
   .topnav-logo{font-family:var(--font-display);font-size:1.6rem;color:var(--gold);letter-spacing:.1em}
   .topnav-spacer{flex:1}
   .topnav-user{display:flex;align-items:center;gap:10px;cursor:pointer}
-  .topnav-avatar{width:34px;height:34px;border-radius:50%;background:var(--gold-dim);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center;color:var(--gold)}
+  .topnav-avatar{width:34px;height:34px;border-radius:50%;background:var(--gold-dim);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center;color:var(--gold);font-weight:bold}
+  
   .chat-body{display:flex;flex:1;overflow:hidden}
-  .sidebar{width:300px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column}
+  .sidebar{width:300px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
   .sidebar-header{padding:16px;border-bottom:1px solid var(--border)}
   .search-box{display:flex;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;gap:8px}
   .search-box input{background:none;border:none;outline:none;color:var(--text);font-size:.88rem;flex:1}
   .conv-list{flex:1;overflow-y:auto;padding:8px}
-  .conv-item{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:12px;cursor:pointer;transition:var(--transition)}
+  .conv-item{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:12px;cursor:pointer;transition:var(--transition);margin-bottom:4px}
   .conv-item:hover{background:var(--surface2)}
-  .conv-item.active{background:var(--gold-dim)}
-  .conv-avatar{width:44px;height:44px;border-radius:50%;background-size:cover;background-position:center;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;position:relative}
-  .online-dot{width:10px;height:10px;background:var(--online);border-radius:50%;border:2px solid var(--surface);position:absolute;bottom:1px;right:1px}
-  .chat-main{flex:1;display:flex;flex-direction:column;background:var(--bg)}
-  .messages-area{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:8px}
-  .bubble{max-width:70%;padding:10px 15px;border-radius:15px;font-size:.92rem;line-height:1.4}
-  .bubble.me{align-self:flex-end;background:var(--bubble-me);color:#0a0d10}
-  .bubble.them{align-self:flex-start;background:var(--bubble-them);color:var(--text);border:1px solid var(--border)}
-  .chat-input-area{padding:16px;background:var(--surface);border-top:1px solid var(--border);display:flex;gap:10px}
-  .msg-input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text);outline:none}
+  .conv-item.active{background:var(--gold-dim);border:1px solid rgba(201,168,76,0.2)}
+  .conv-avatar{width:40px;height:40px;border-radius:50%;background-size:cover;background-position:center;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-weight:bold;color:var(--gold)}
   
-  /* ADMIN */
+  .chat-main{flex:1;display:flex;flex-direction:column;background:var(--bg);position:relative}
+  .messages-area{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:6px}
+  .bubble{max-width:75%;padding:10px 16px;border-radius:18px;font-size:.95rem;line-height:1.4;word-wrap:break-word}
+  .bubble.me{align-self:flex-end;background:var(--bubble-me);color:#0a0d10;border-bottom-right-radius:4px}
+  .bubble.them{align-self:flex-start;background:var(--bubble-them);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:4px}
+  
+  .chat-input-area{padding:16px;background:var(--surface);border-top:1px solid var(--border);display:flex;gap:10px;align-items:center}
+  .msg-input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 16px;color:var(--text);outline:none;font-family:inherit}
+  
   #admin-screen{height:100vh;overflow-y:auto;padding:40px;background:var(--bg)}
   .admin-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:20px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center}
   
-  /* Verification Badge & Flag */
-  .verified-badge { color: #1da1f2; margin-left: 5px; font-size: 0.9em; }
-  .flag-badge { margin-left: 5px; }
-
-  @media(max-width:640px){ .sidebar{width:100%} .chat-main{display:none} .chat-main.active{display:flex;position:absolute;inset:0;z-index:100} }
+  .verified-badge { color: #1da1f2; margin-left: 4px; font-size: 0.9em; }
+  .flag-badge { margin-left: 4px; }
+  @media(max-width:640px){ .sidebar{width:100%} .chat-main{display:none} .chat-main.mobile-active{display:flex;position:fixed;inset:0;z-index:100} }
 </style>
 </head>
 <body>
@@ -115,7 +106,6 @@
       <div class="auth-tab active" id="tab-login" onclick="switchTab('login')">Sign In</div>
       <div class="auth-tab" id="tab-register" onclick="switchTab('register')">Request Access</div>
     </div>
-    <div id="auth-error" class="auth-error hidden"></div>
     <div id="form-login">
       <div class="field"><label>Email</label><input type="email" id="login-email"></div>
       <div class="field"><label>Password</label><input type="password" id="login-password"></div>
@@ -150,29 +140,30 @@
   <div class="topnav">
     <div class="topnav-logo">✦ VELVET</div>
     <div class="topnav-spacer"></div>
-    <button class="btn" id="admin-toggle" style="display:none; width:auto; padding:5px 10px; margin-right:10px" onclick="showScreen('admin')">⚙ Admin</button>
+    <button class="btn" id="admin-toggle" style="display:none; width:auto; padding:5px 12px; margin-right:10px; font-size: 0.8rem;" onclick="showScreen('admin')">ADMIN</button>
     <div class="topnav-user" onclick="changePhoto()">
       <div class="topnav-avatar" id="nav-avatar"></div>
       <div class="topnav-name" id="nav-name"></div>
     </div>
-    <button class="btn" style="width:auto; padding:5px; margin-left:10px" onclick="handleLogout()">🚪</button>
+    <button class="btn" style="width:auto; padding:5px 10px; margin-left:10px" onclick="handleLogout()">🚪</button>
   </div>
   <div class="chat-body">
-    <div class="sidebar">
+    <div class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <div class="search-box">
-          <input type="text" id="search-input" placeholder="Search @username..." oninput="renderUserList(this.value)">
+          <input type="text" id="search-input" placeholder="Find @username..." oninput="renderUserList(this.value)">
         </div>
       </div>
       <div class="conv-list" id="user-list"></div>
     </div>
     <div class="chat-main" id="chat-window">
-        <div id="chat-header" class="topnav" style="background:var(--surface2); border-bottom:1px solid var(--border)">
-            <div id="active-user-name" style="font-weight:600">Select a contact</div>
+        <div class="topnav" style="background:var(--surface2); border-bottom:1px solid var(--border)">
+            <button class="btn" style="width:auto; display:none" id="back-btn" onclick="closeChat()">←</button>
+            <div id="active-user-name" style="font-weight:600">Select a conversation</div>
         </div>
         <div class="messages-area" id="messages-area"></div>
         <div class="chat-input-area">
-          <input type="text" class="msg-input" id="msg-input" placeholder="Type a message...">
+          <input type="text" class="msg-input" id="msg-input" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendMessage()">
           <button class="btn btn-primary" style="width:auto; padding:0 20px" onclick="sendMessage()">Send</button>
         </div>
     </div>
@@ -192,8 +183,8 @@ let currentUser = null;
 let currentUserDoc = null;
 let activeChatId = null;
 let allUsers = [];
+let msgUnsubscribe = null;
 
-// Helper to check for honors
 function getFormattedName(name, email) {
     let html = name;
     if (email === ADMIN_EMAIL || name.toLowerCase() === "ahnaf tahsin") {
@@ -202,27 +193,18 @@ function getFormattedName(name, email) {
     return html;
 }
 
-// Global Auth Listener
 auth.onAuthStateChanged(async (user) => {
-  if (!user) {
-    showScreen('auth');
-    hideLoader();
-    return;
-  }
+  if (!user) { showScreen('auth'); hideLoader(); return; }
   
-  // Wait for the document to exist (fixes registration freeze)
   let userSnap = await db.collection('users').doc(user.uid).get();
   let retry = 0;
   while(!userSnap.exists && retry < 10) {
-      await new Promise(r => setTimeout(r, 500));
+      await new Promise(r => setTimeout(r, 600));
       userSnap = await db.collection('users').doc(user.uid).get();
       retry++;
   }
 
-  if (!userSnap.exists) {
-      auth.signOut();
-      return;
-  }
+  if (!userSnap.exists) { auth.signOut(); return; }
 
   currentUser = user;
   currentUserDoc = userSnap.data();
@@ -240,19 +222,111 @@ auth.onAuthStateChanged(async (user) => {
   hideLoader();
 });
 
-function switchTab(tab) {
-  document.getElementById('form-login').classList.toggle('hidden', tab !== 'login');
-  document.getElementById('form-register').classList.toggle('hidden', tab !== 'register');
-  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
-  document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+function setupChat() {
+  document.getElementById('nav-name').innerHTML = getFormattedName(currentUserDoc.name, currentUserDoc.email);
+  const navAv = document.getElementById('nav-avatar');
+  if (currentUserDoc.photoUrl) {
+    navAv.style.backgroundImage = `url(${currentUserDoc.photoUrl})`;
+    navAv.textContent = '';
+  } else {
+    navAv.textContent = currentUserDoc.initials;
+    navAv.style.backgroundImage = 'none';
+  }
+
+  db.collection('users').where('status', '==', 'approved').onSnapshot(snap => {
+    allUsers = snap.docs.map(d => d.data());
+    renderUserList(document.getElementById('search-input').value);
+  });
+}
+
+function renderUserList(search) {
+  const list = document.getElementById('user-list');
+  list.innerHTML = '';
+  const query = search.toLowerCase().replace('@','').trim();
+  const isAdmin = currentUser.email === ADMIN_EMAIL;
+  
+  allUsers.forEach(user => {
+    if (user.uid === currentUser.uid) return;
+    
+    const isSearchMatch = query && user.username === query;
+    const isTargetingAdmin = user.email === ADMIN_EMAIL; // New users can always see you
+    
+    if (isSearchMatch || isAdmin || isTargetingAdmin) {
+        const item = document.createElement('div');
+        item.className = 'conv-item' + (activeChatId && activeChatId.includes(user.uid) ? ' active' : '');
+        item.onclick = () => openChat(user);
+        item.innerHTML = `
+          <div class="conv-avatar" style="${user.photoUrl ? `background-image:url(${user.photoUrl})` : ''}">
+            ${user.photoUrl ? '' : user.initials}
+          </div>
+          <div class="conv-info">
+            <div style="font-weight:600; font-size:0.9rem">${getFormattedName(user.name, user.email)}</div>
+            <div style="font-size:0.75rem; color:var(--text3)">@${user.username}</div>
+          </div>
+        `;
+        list.appendChild(item);
+    }
+  });
+
+  if (list.innerHTML === '' && !isAdmin) {
+      list.innerHTML = `<div style="padding:20px; text-align:center; color:var(--text3); font-size:0.8rem">Search a username to find people.</div>`;
+  }
+}
+
+async function openChat(user) {
+    if (msgUnsubscribe) msgUnsubscribe();
+    
+    // This ID is the same for both users because it's sorted alphabetically
+    activeChatId = [currentUser.uid, user.uid].sort().join('_');
+    document.getElementById('active-user-name').innerHTML = getFormattedName(user.name, user.email);
+    
+    if(window.innerWidth <= 640) {
+        document.getElementById('chat-window').classList.add('mobile-active');
+        document.getElementById('back-btn').style.display = 'block';
+    }
+
+    // Update selection highlight
+    document.querySelectorAll('.conv-item').forEach(i => i.classList.remove('active'));
+    renderUserList(document.getElementById('search-input').value);
+
+    // Listen for new messages in 'chats/{chatId}/messages'
+    msgUnsubscribe = db.collection('chats').doc(activeChatId).collection('messages')
+      .orderBy('time', 'asc')
+      .onSnapshot(snap => {
+        const area = document.getElementById('messages-area');
+        area.innerHTML = '';
+        snap.forEach(doc => {
+            const m = doc.data();
+            const b = document.createElement('div');
+            b.className = `bubble ${m.sender === currentUser.uid ? 'me' : 'them'}`;
+            b.textContent = m.text;
+            area.appendChild(b);
+        });
+        area.scrollTop = area.scrollHeight;
+    });
+}
+
+function closeChat() { document.getElementById('chat-window').classList.remove('mobile-active'); }
+
+async function sendMessage() {
+    const input = document.getElementById('msg-input');
+    const text = input.value.trim();
+    if (!text || !activeChatId) return;
+    
+    input.value = '';
+    // Writes to 'chats/{chatId}/messages'
+    await db.collection('chats').doc(activeChatId).collection('messages').add({
+        text: text,
+        sender: currentUser.uid,
+        time: firebase.firestore.FieldValue.serverTimestamp()
+    });
 }
 
 async function handleRegister() {
-  const name = document.getElementById('reg-name').value;
-  const username = document.getElementById('reg-username').value.toLowerCase().replace('@','');
-  const email = document.getElementById('reg-email').value;
+  const name = document.getElementById('reg-name').value.trim();
+  const username = document.getElementById('reg-username').value.toLowerCase().replace('@','').trim();
+  const email = document.getElementById('reg-email').value.trim();
   const pass = document.getElementById('reg-password').value;
-  
   if (!name || !username || !email || !pass) return alert("Fill all fields");
 
   setBtnLoading('register-btn', true);
@@ -267,120 +341,27 @@ async function handleRegister() {
       photoUrl: '',
       initials: name.charAt(0).toUpperCase()
     });
-  } catch (e) {
-    alert(e.message);
-    setBtnLoading('register-btn', false);
-  }
+  } catch (e) { alert(e.message); setBtnLoading('register-btn', false); }
 }
 
 async function handleLogin() {
-  const email = document.getElementById('login-email').value;
+  const email = document.getElementById('login-email').value.trim();
   const pass = document.getElementById('login-password').value;
   setBtnLoading('login-btn', true);
-  try {
-    await auth.signInWithEmailAndPassword(email, pass);
-  } catch (e) {
-    alert(e.message);
-    setBtnLoading('login-btn', false);
-  }
+  try { await auth.signInWithEmailAndPassword(email, pass); } 
+  catch (e) { alert(e.message); setBtnLoading('login-btn', false); }
 }
 
-function handleLogout() {
-  auth.signOut().then(() => window.location.reload());
-}
-
-function setupChat() {
-  document.getElementById('nav-name').innerHTML = getFormattedName(currentUserDoc.name, currentUserDoc.email);
-  if (currentUserDoc.photoUrl) {
-    document.getElementById('nav-avatar').style.backgroundImage = `url(${currentUserDoc.photoUrl})`;
-    document.getElementById('nav-avatar').textContent = '';
-  } else {
-    document.getElementById('nav-avatar').textContent = currentUserDoc.initials;
-  }
-
-  // Listen for all approved users
-  db.collection('users').where('status', '==', 'approved').onSnapshot(snap => {
-    allUsers = snap.docs.map(d => d.data());
-    renderUserList("");
-  });
-}
-
-function renderUserList(search) {
-  const list = document.getElementById('user-list');
-  list.innerHTML = '';
-  
-  const query = search.toLowerCase().replace('@','');
-  
-  allUsers.forEach(user => {
-    if (user.uid === currentUser.uid) return;
-
-    // Privacy Logic: If not admin, you must type exact username to see a new person
-    const isSearchMatch = query && user.username === query;
-    const isAdmin = currentUser.email === ADMIN_EMAIL;
-    
-    // Only show if it's a search match OR if you are admin
-    if (isSearchMatch || isAdmin) {
-        const item = document.createElement('div');
-        item.className = 'conv-item';
-        item.onclick = () => openChat(user);
-        item.innerHTML = `
-          <div class="conv-avatar" style="${user.photoUrl ? `background-image:url(${user.photoUrl})` : ''}">
-            ${user.photoUrl ? '' : user.initials}
-          </div>
-          <div class="conv-info">
-            <div style="font-weight:600">${getFormattedName(user.name, user.email)}</div>
-            <div style="font-size:0.8rem; color:var(--text3)">@${user.username}</div>
-          </div>
-        `;
-        list.appendChild(item);
-    }
-  });
-
-  if (list.innerHTML === '' && !isAdmin) {
-      list.innerHTML = `<div style="padding:20px; text-align:center; color:var(--text3); font-size:0.8rem">Search an exact @username to start chatting</div>`;
-  }
-}
-
-async function openChat(user) {
-    activeChatId = [currentUser.uid, user.uid].sort().join('_');
-    document.getElementById('active-user-name').innerHTML = getFormattedName(user.name, user.email);
-    
-    db.collection('chats').doc(activeChatId).collection('messages').orderBy('time', 'asc').onSnapshot(snap => {
-        const area = document.getElementById('messages-area');
-        area.innerHTML = '';
-        snap.forEach(doc => {
-            const m = doc.data();
-            const b = document.createElement('div');
-            b.className = `bubble ${m.sender === currentUser.uid ? 'me' : 'them'}`;
-            b.textContent = m.text;
-            area.appendChild(b);
-        });
-        area.scrollTop = area.scrollHeight;
-    });
-}
-
-async function sendMessage() {
-    const input = document.getElementById('msg-input');
-    const text = input.value.trim();
-    if (!text || !activeChatId) return;
-    
-    input.value = '';
-    await db.collection('chats').doc(activeChatId).collection('messages').add({
-        text: text,
-        sender: currentUser.uid,
-        time: firebase.firestore.FieldValue.serverTimestamp()
-    });
-}
+function handleLogout() { auth.signOut().then(() => window.location.reload()); }
 
 async function changePhoto() {
-    const url = prompt("Enter Image URL for profile picture:");
+    const url = prompt("Enter Direct Image URL:");
     if (url) {
         await db.collection('users').doc(currentUser.uid).update({ photoUrl: url });
         window.location.reload();
     }
 }
 
-// Admin Logic
 function listenAdmin() {
     db.collection('users').onSnapshot(snap => {
         const list = document.getElementById('admin-list');
@@ -391,30 +372,18 @@ function listenAdmin() {
             const card = document.createElement('div');
             card.className = 'admin-card';
             card.innerHTML = `
+                <div><strong>${u.name}</strong> (@${u.username})<br><small>${u.status.toUpperCase()}</small></div>
                 <div>
-                    <strong>${u.name}</strong> (@${u.username})<br>
-                    <small>${u.email} - Status: ${u.status}</small>
-                </div>
-                <div>
-                    ${u.status === 'pending' ? `<button class="btn btn-primary" onclick="approveUser('${u.uid}')">Approve</button>` : `<button class="btn" onclick="deleteUser('${u.uid}')" style="background:var(--danger)">Remove</button>`}
-                </div>
-            `;
+                    ${u.status === 'pending' ? `<button class="btn btn-primary" onclick="approveUser('${u.uid}')" style="padding:5px 15px">Approve</button>` : `<button class="btn" onclick="deleteUser('${u.uid}')" style="background:#c0392b; color:white; padding:5px 15px">Remove</button>`}
+                </div>`;
             list.appendChild(card);
         });
     });
 }
 
-async function approveUser(uid) {
-    await db.collection('users').doc(uid).update({ status: 'approved' });
-}
+async function approveUser(uid) { await db.collection('users').doc(uid).update({ status: 'approved' }); }
+async function deleteUser(uid) { if(confirm("Remove user?")) await db.collection('users').doc(uid).delete(); }
 
-async function deleteUser(uid) {
-    if(confirm("Remove this user?")) {
-        await db.collection('users').doc(uid).delete();
-    }
-}
-
-// UI Helpers
 function showScreen(id) {
   ['auth', 'pending', 'chat', 'admin'].forEach(s => {
     document.getElementById(`${s}-screen`).classList.toggle('hidden', s !== id);
@@ -422,14 +391,22 @@ function showScreen(id) {
 }
 
 function hideLoader() {
-  document.getElementById('app-loader').style.opacity = '0';
-  setTimeout(() => document.getElementById('app-loader').classList.add('hidden'), 500);
+  const loader = document.getElementById('app-loader');
+  loader.style.opacity = '0';
+  setTimeout(() => loader.classList.add('hidden'), 500);
+}
+
+function switchTab(tab) {
+  document.getElementById('form-login').classList.toggle('hidden', tab !== 'login');
+  document.getElementById('form-register').classList.toggle('hidden', tab !== 'register');
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-register').classList.toggle('active', tab === 'register');
 }
 
 function setBtnLoading(id, loading) {
   const b = document.getElementById(id);
   b.disabled = loading;
-  b.textContent = loading ? 'Please wait...' : (id.includes('login') ? 'Sign In' : 'Request Access');
+  b.textContent = loading ? '...' : (id.includes('login') ? 'Sign In' : 'Request Access');
 }
 </script>
 </body>
